@@ -1,0 +1,190 @@
+<svg width="800" height="600" viewBox="-50 -50 900 700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Styles matching the infographic palette -->
+    <style>
+      .plate-face { fill: #FCEabb; stroke: #4A90E2; stroke-width: 2; }
+      .plate-side { fill: #4A90E2; stroke: #4A90E2; stroke-width: 2; }
+      .component-blue { fill: #8ebaf1; stroke: #2a6bb5; stroke-width: 2; }
+      .component-dark-blue { fill: #4A90E2; stroke: #1a4b85; stroke-width: 2; }
+      .component-metal { fill: #e6e6e6; stroke: #666; stroke-width: 1.5; }
+      .component-white { fill: #ffffff; stroke: #4A90E2; stroke-width: 2; }
+      .gold-pin { fill: #f0d060; }
+      .hole-outer { fill: none; stroke: #4A90E2; stroke-width: 2; }
+      .hole-inner { fill: #FCEabb; stroke: #4A90E2; stroke-width: 2; }
+      .trace-line { fill: none; stroke: #d4c090; stroke-width: 2; opacity: 0.5; }
+    </style>
+    
+    <!-- Pattern for CPU Grid -->
+    <pattern id="cpuGrid" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="1" fill="#666" opacity="0.5"/>
+    </pattern>
+    
+    <!-- Pattern for Heatsink fins -->
+    <pattern id="fins" x="0" y="0" width="5" height="10" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#2a6bb5" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- 3D Edge Extrusion -->
+  <path class="plate-side" d="
+    M 0,0 
+    H 800 
+    V 550 
+    L 770,610 
+    H 520 
+    L 500,590 
+    H 300 
+    L 280,610 
+    H 120 
+    L 0,480 
+    Z" transform="translate(0, 10)" />
+
+  <!-- Main PCB Surface -->
+  <path class="plate-face" d="
+    M 0,0 
+    H 800 
+    V 550 
+    L 770,600 
+    H 520 
+    L 500,580 
+    H 300 
+    L 280,600 
+    H 120 
+    L 0,480 
+    Z" />
+
+  <!-- DECORATIVE TRACES -->
+  <g>
+    <path class="trace-line" d="M 400,280 L 400,350 L 200,350" />
+    <path class="trace-line" d="M 580,250 L 580,400 L 500,450" />
+    <path class="trace-line" d="M 100,150 L 200,150 L 250,200" />
+  </g>
+
+  <!-- REAR I/O BLOCK (Top Left) -->
+  <g transform="translate(20, 20)">
+    <!-- Audio Stack -->
+    <rect x="0" y="100" width="40" height="40" class="component-metal" />
+    <circle cx="15" cy="115" r="4" fill="#666"/>
+    <circle cx="15" cy="130" r="4" fill="#666"/>
+    
+    <!-- Ethernet/USB Stack -->
+    <rect x="0" y="40" width="50" height="50" class="component-metal" />
+    <rect x="10" y="50" width="30" height="20" fill="#fff" stroke="#666" />
+    
+    <!-- PS/2 or USB -->
+    <rect x="0" y="0" width="40" height="30" class="component-metal" />
+  </g>
+
+  <!-- CPU SOCKET AREA (Top Center/Right) -->
+  <g transform="translate(380, 100)">
+    <!-- Backplate/Mount -->
+    <rect x="-10" y="-10" width="140" height="140" fill="#e8dcb5" stroke="#d4c090" />
+    <!-- The Socket -->
+    <rect x="0" y="0" width="120" height="120" class="component-white" />
+    <!-- Pin Grid -->
+    <rect x="10" y="10" width="100" height="100" fill="url(#cpuGrid)" />
+    <!-- Lever Arm -->
+    <path d="M 125,10 L 130,10 L 130,110 L 120,120" stroke="#666" stroke-width="3" fill="none"/>
+  </g>
+
+  <!-- VRM HEATSINKS (Around CPU) -->
+  <g>
+    <!-- Left VRM -->
+    <rect x="330" y="100" width="30" height="120" class="component-blue" fill="url(#fins)" />
+    <!-- Top VRM -->
+    <rect x="380" y="50" width="120" height="30" class="component-blue" fill="url(#fins)" />
+  </g>
+
+  <!-- RAM SLOTS (DIMM) - Right Side -->
+  <g transform="translate(580, 80)">
+    <rect x="0" y="0" width="20" height="220" class="component-dark-blue" />
+    <rect x="30" y="0" width="20" height="220" class="component-blue" />
+    <rect x="60" y="0" width="20" height="220" class="component-dark-blue" />
+    <rect x="90" y="0" width="20" height="220" class="component-blue" />
+    <!-- Latches -->
+    <rect x="-2" y="-5" width="24" height="8" fill="#fff" stroke="#666"/>
+    <rect x="-2" y="217" width="24" height="8" fill="#fff" stroke="#666"/>
+    <rect x="58" y="-5" width="24" height="8" fill="#fff" stroke="#666"/>
+    <rect x="58" y="217" width="24" height="8" fill="#fff" stroke="#666"/>
+  </g>
+
+  <!-- ATX POWER (24-pin) - Far Right -->
+  <g transform="translate(730, 150)">
+    <rect x="0" y="0" width="25" height="100" class="component-white" />
+    <g fill="#000" opacity="0.2">
+      <rect x="5" y="5" width="6" height="6"/>
+      <rect x="14" y="5" width="6" height="6"/>
+      <rect x="5" y="15" width="6" height="6"/>
+      <rect x="14" y="15" width="6" height="6"/>
+      <!-- repeated dots imply pins -->
+      <rect x="5" y="85" width="6" height="6"/>
+      <rect x="14" y="85" width="6" height="6"/>
+    </g>
+  </g>
+
+  <!-- PCIe SLOTS (Expansion) - Bottom Left -->
+  <g transform="translate(50, 220)">
+    <!-- PCIe x1 -->
+    <rect x="0" y="0" width="100" height="15" class="component-dark-blue" />
+    <!-- PCIe x16 (GPU) -->
+    <rect x="0" y="40" width="260" height="15" class="component-blue" />
+    <!-- PCIe x1 -->
+    <rect x="0" y="80" width="100" height="15" class="component-dark-blue" />
+    <!-- PCIe x16 -->
+    <rect x="0" y="120" width="260" height="15" class="component-blue" />
+  </g>
+
+  <!-- CHIPSET / SOUTHBRIDGE (Bottom Right) -->
+  <g transform="translate(450, 380)">
+    <rect x="0" y="0" width="100" height="100" class="component-metal" rx="5" />
+    <rect x="10" y="10" width="80" height="80" class="component-blue" opacity="0.2"/>
+    <text x="50" y="55" font-family="Arial" font-size="12" text-anchor="middle" fill="#666">CHIPSET</text>
+  </g>
+
+  <!-- M.2 SLOT (Middle Bottom) -->
+  <g transform="translate(350, 350)">
+    <!-- Connector -->
+    <rect x="0" y="0" width="20" height="40" class="component-dark-blue" />
+    <!-- The Stick area footprint -->
+    <rect x="25" y="5" width="100" height="30" fill="none" stroke="#d4c090" stroke-dasharray="4 2"/>
+    <!-- Screw post -->
+    <circle cx="125" cy="20" r="3" fill="#ccc" stroke="#666"/>
+  </g>
+
+  <!-- CMOS BATTERY -->
+  <g transform="translate(320, 250)">
+    <circle cx="20" cy="20" r="18" fill="#e0e0e0" stroke="#999" stroke-width="2" />
+    <text x="20" y="25" font-family="Arial" font-size="16" text-anchor="middle" fill="#999">+</text>
+  </g>
+
+  <!-- SATA PORTS (Bottom Right Edge) -->
+  <g transform="translate(650, 480)">
+    <rect x="0" y="0" width="30" height="20" class="component-dark-blue" />
+    <rect x="0" y="25" width="30" height="20" class="component-dark-blue" />
+    <rect x="35" y="0" width="30" height="20" class="component-dark-blue" />
+    <rect x="35" y="25" width="30" height="20" class="component-dark-blue" />
+  </g>
+
+  <!-- SCREW HOLES (Overlaying to keep them visible) -->
+  <g id="screw-holes">
+    <!-- Top Left -->
+    <circle cx="50" cy="50" r="8" class="hole-outer" />
+    <circle cx="50" cy="50" r="5" class="hole-inner" />
+    <!-- Top Center -->
+    <circle cx="400" cy="50" r="8" class="hole-outer" />
+    <circle cx="400" cy="50" r="5" class="hole-inner" />
+    <!-- Top Right -->
+    <circle cx="750" cy="120" r="8" class="hole-outer" />
+    <circle cx="750" cy="120" r="5" class="hole-inner" />
+    <!-- Bottom Left -->
+    <circle cx="50" cy="450" r="8" class="hole-outer" />
+    <circle cx="50" cy="450" r="5" class="hole-inner" />
+    <!-- Bottom Center -->
+    <circle cx="400" cy="450" r="8" class="hole-outer" />
+    <circle cx="400" cy="450" r="5" class="hole-inner" />
+    <!-- Bottom Right -->
+    <circle cx="750" cy="450" r="8" class="hole-outer" />
+    <circle cx="750" cy="450" r="5" class="hole-inner" />
+  </g>
+
+</svg>

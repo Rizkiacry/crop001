@@ -1,0 +1,78 @@
+<svg width="800" height="600" viewBox="-50 -50 900 700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradient/Color definitions -->
+    <style>
+      .plate-face { fill: #FCEabb; stroke: #4A90E2; stroke-width: 2; }
+      .plate-side { fill: #4A90E2; stroke: #4A90E2; stroke-width: 2; }
+      .hole-outer { fill: none; stroke: #4A90E2; stroke-width: 2; }
+      .hole-inner { fill: #4A90E2; opacity: 0.3; }
+    </style>
+  </defs>
+
+  <!-- 
+     Geometry Logic:
+     Width: 800
+     Height: 600
+     Bottom-Left Chamfer: Large (starts y=500)
+     Bottom-Right Chamfer: Small (starts y=550)
+     Bottom Notch: Recessed area between x=300 and x=500
+  -->
+
+  <!-- The "Side" (Blue 3D extrusion effect) - Offset by x+0, y+10 -->
+  <path class="plate-side" d="
+    M 0,0 
+    H 800 
+    V 550 
+    L 770,610 
+    H 520 
+    L 500,590 
+    H 300 
+    L 280,610 
+    H 120 
+    L 0,480 
+    Z" transform="translate(0, 10)" />
+
+  <!-- The Main Face (Beige) -->
+  <path class="plate-face" d="
+    M 0,0 
+    H 800 
+    V 550 
+    L 770,600 
+    H 520 
+    L 500,580 
+    H 300 
+    L 280,600 
+    H 120 
+    L 0,480 
+    Z" />
+
+  <!-- Screw Holes 
+       Top Row: Left, Center, Right (TR is lower)
+       Bottom Row: Left, Center, Right
+  -->
+  <g id="screw-holes">
+    <!-- Top Left -->
+    <circle cx="50" cy="50" r="12" class="hole-outer" />
+    <circle cx="50" cy="50" r="8" class="hole-inner" />
+
+    <!-- Top Center -->
+    <circle cx="400" cy="50" r="12" class="hole-outer" />
+    <circle cx="400" cy="50" r="8" class="hole-inner" />
+
+    <!-- Top Right (Located lower than the others based on image) -->
+    <circle cx="750" cy="120" r="12" class="hole-outer" />
+    <circle cx="750" cy="120" r="8" class="hole-inner" />
+
+    <!-- Bottom Left -->
+    <circle cx="50" cy="450" r="12" class="hole-outer" />
+    <circle cx="50" cy="450" r="8" class="hole-inner" />
+
+    <!-- Bottom Center -->
+    <circle cx="400" cy="450" r="12" class="hole-outer" />
+    <circle cx="400" cy="450" r="8" class="hole-inner" />
+
+    <!-- Bottom Right -->
+    <circle cx="750" cy="450" r="12" class="hole-outer" />
+    <circle cx="750" cy="450" r="8" class="hole-inner" />
+  </g>
+</svg>
